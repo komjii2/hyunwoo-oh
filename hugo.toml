@@ -25,7 +25,7 @@ baseURL = "https://komjii2.github.io/hyunwoo-oh/"
 
 [[params.reviewer]]
   year = "2026"
-  venues = ["CVPR", "ECCV", "NeurIPS"]
+  venues = ["CVPR", "ECCV", "NeurIPS (Top Reviewer)"]
 
 [[params.reviewer]]
   year = "2027"
