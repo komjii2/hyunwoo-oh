@@ -29,7 +29,7 @@ baseURL = "https://komjii2.github.io/hyunwoo-oh/"
 
 [[params.reviewer]]
   year = "2027"
-  venues = ["AAAI"]
+  venues = ["AAAI", "ICML"]
 
 [markup.goldmark.renderer]
   unsafe = true
