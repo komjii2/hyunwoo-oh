@@ -1,0 +1,19 @@
+<section class="section" id="references">
+  <h2 class="section-title">References</h2>
+
+  <div class="ref-list">
+    {{ range .Site.Data.references }}
+    <div class="ref-card">
+      <h4 class="ref-name">{{ .name }}</h4>
+      <p class="ref-position">
+        {{ .title }}{{ with .org }}, <span class="ref-org">{{ . }}</span>{{ end }}
+      </p>
+      {{ with .email }}
+      <a class="ref-email" href="mailto:{{ . }}">
+        {{ partial "icons/email.html" $ }} {{ . }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
