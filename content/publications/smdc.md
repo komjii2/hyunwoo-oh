@@ -13,6 +13,8 @@ authors:
 venue: "AAAI"
 venue_class: "aaai"
 year: 2027
+highlight: true
+highlight_text: "First Author"
 method_image: "/images/methods/SMDC_mmai.png"
 method_alt: "SMDC representative method figure"
 paper_url: ""
