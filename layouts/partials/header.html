@@ -45,6 +45,7 @@
   <a href="#publications">Publications</a>
   <a href="#experience">Experience</a>
   <a href="#service">Service</a>
+  <a href="#references">References</a>
 </nav>
 
 <script>
@@ -60,6 +61,10 @@
       if (el && el.getBoundingClientRect().top <= 96) {
         current = id;
       }
+    }
+    // Short sections at the bottom never reach the top offset; highlight the last one at page end.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = sectionIds[sectionIds.length - 1];
     }
     links.forEach(a => {
       a.classList.toggle('active', a.getAttribute('href') === '#' + current);
