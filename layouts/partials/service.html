@@ -1,10 +1,27 @@
 <section class="section" id="service">
   <h2 class="section-title">Academic Service</h2>
-  <p class="service-text">
-    <strong>Reviewer:</strong>
-    {{ range $i, $item := .Site.Params.reviewer }}
-      {{- if $i }}; {{ end -}}
-      {{ $item.year }} - {{ delimit $item.venues ", " }}
-    {{- end }}.
-  </p>
+
+  <div class="service-group">
+    <h4 class="service-role">Conference Reviewer</h4>
+
+    <div class="service-list">
+      {{/* Newest year first; hugo.toml order stays as-is. */}}
+      {{ range sort .Site.Params.reviewer "year" "desc" }}
+      <div class="service-row">
+        <span class="service-year">{{ .year }}</span>
+        <div class="service-venues">
+          {{ range .venues }}
+            {{/* "NeurIPS (Top Reviewer)" -> chip "NeurIPS" + highlighted note */}}
+            {{ $note := index (findRESubmatch `\(([^)]*)\)` .) 0 1 | default "" }}
+            {{ $venue := replaceRE `\s*\([^)]*\)` "" . }}
+            <span class="service-venue{{ if $note }} is-highlight{{ end }}">
+              {{ $venue }}
+              {{ with $note }}<span class="service-note">{{ partial "icons/star.html" $ }} {{ . }}</span>{{ end }}
+            </span>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
 </section>
